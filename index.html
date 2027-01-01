@@ -13,7 +13,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1b2234 0%, #0b0e14 100%);
+      background: radial-gradient(circle at top, #161c28 0%, #0b0e14 100%);
       color: #ffffff;
       min-height: 100vh;
       display: flex;
@@ -35,17 +35,30 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-size: 1.3rem;
       font-weight: bold;
       color: #f3ba2f;
       text-decoration: none;
     }
 
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #f3ba2f;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      margin-left: 15px;
       font-size: 0.95rem;
       transition: color 0.2s;
     }
@@ -65,6 +78,15 @@
       text-align: center;
     }
 
+    .logo-main {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #f3ba2f;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(243, 186, 47, 0.3);
+    }
+
     .badge {
       display: inline-block;
       background: rgba(243, 186, 47, 0.15);
@@ -77,12 +99,13 @@
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       margin-bottom: 8px;
+      color: #ffffff;
     }
 
     p.subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #94a3b8;
       margin-bottom: 20px;
     }
@@ -132,6 +155,7 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 0.75rem;
+      transition: background 0.2s;
     }
 
     .copy-btn:hover {
@@ -173,7 +197,8 @@
 
   <header>
     <a href="https://cocoroshiba.com" class="brand">
-      🐾 CocoroShiba Swap
+      <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/aee6f6-4-backup.jpg" alt="CocoroShiba Logo" onerror="this.src='https://i.imgur.com/Y17w01I.jpeg'">
+      CocoroShiba Swap
     </a>
     <div class="nav-links">
       <a href="https://cocoroshiba.com">Home</a>
@@ -183,16 +208,21 @@
   </header>
 
   <main class="container">
+    <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/aee6f6-4-backup.jpg" alt="CocoroShiba Logo" class="logo-main" onerror="this.src='https://i.imgur.com/Y17w01I.jpeg'">
+    
     <div class="badge">BNB CHAIN • 0% TAX</div>
     <h1>Swap $COCOROSHIBA</h1>
     <p class="subtitle">Trade directly on BNB Smart Chain. Fast, simple, and organic.</p>
 
-    <!-- ផ្ទាំង Swap: អ្នកអាចដូរ Link ក្នុង src="" ទៅជា Widget/API របស់ LI.FI ឬ 1inch ដើម្បីកាត់ Fee -->
+    <!-- Flooz Swap Widget -->
     <div class="swap-frame-wrapper">
       <iframe
-        src="https://pancakeswap.finance/swap?outputCurrency=0xe13528fcccc3306d3accfef436236fe780ab4444&chain=bsc"
+        src="https://flooz.xyz/embed/trade?swapDisabled=false&swapToTokenAddress=0xe13528fcccc3306d3accfef436236fe780ab4444&swapLockToToken=true&onRampDisabled=true&network=bsc&lightMode=false&primaryColor=%23f3ba2f&backgroundColor=transparent&roundedCorners=16&padding=12"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        allow="clipboard-read; clipboard-write; web-share; accelerometer *; autoplay *; camera *; gyroscope *; payment *"
         title="CocoroShiba Swap"
-        allow="clipboard-write"
       ></iframe>
     </div>
 
