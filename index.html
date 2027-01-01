@@ -69,7 +69,7 @@
 
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: #141923;
       border: 1px solid #2b3446;
       border-radius: 20px;
@@ -84,6 +84,7 @@
       border-radius: 50%;
       border: 3px solid #f3ba2f;
       margin-bottom: 15px;
+      object-fit: cover;
       box-shadow: 0 4px 15px rgba(243, 186, 47, 0.3);
     }
 
@@ -110,20 +111,45 @@
       margin-bottom: 20px;
     }
 
-    .swap-frame-wrapper {
-      width: 100%;
-      height: 520px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #2b3446;
-      background: #0d1117;
-      margin-bottom: 18px;
+    .trade-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .swap-frame-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    .btn-primary {
+      background: linear-gradient(90deg, #f3ba2f, #e5a91f);
+      color: #0b0e14;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: transform 0.2s, opacity 0.2s;
+      display: block;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #1e2636;
+      color: #f3ba2f;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      border: 1px solid #f3ba2f;
+      transition: all 0.2s;
+      display: block;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(243, 186, 47, 0.1);
     }
 
     .ca-box {
@@ -155,7 +181,6 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 0.75rem;
-      transition: background 0.2s;
     }
 
     .copy-btn:hover {
@@ -197,7 +222,7 @@
 
   <header>
     <a href="https://cocoroshiba.com" class="brand">
-      <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/aee6f6-4-backup.jpg" alt="CocoroShiba Logo" onerror="this.src='https://i.imgur.com/Y17w01I.jpeg'">
+      <img src="./logo.jpg" alt="CocoroShiba Logo">
       CocoroShiba Swap
     </a>
     <div class="nav-links">
@@ -208,22 +233,19 @@
   </header>
 
   <main class="container">
-    <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/aee6f6-4-backup.jpg" alt="CocoroShiba Logo" class="logo-main" onerror="this.src='https://i.imgur.com/Y17w01I.jpeg'">
+    <img src="./logo.jpg" alt="CocoroShiba Logo" class="logo-main">
     
     <div class="badge">BNB CHAIN • 0% TAX</div>
     <h1>Swap $COCOROSHIBA</h1>
-    <p class="subtitle">Trade directly on BNB Smart Chain. Fast, simple, and organic.</p>
+    <p class="subtitle">Trade directly on BNB Smart Chain. Fast, simple, and 100% organic.</p>
 
-    <!-- Flooz Swap Widget -->
-    <div class="swap-frame-wrapper">
-      <iframe
-        src="https://flooz.xyz/embed/trade?swapDisabled=false&swapToTokenAddress=0xe13528fcccc3306d3accfef436236fe780ab4444&swapLockToToken=true&onRampDisabled=true&network=bsc&lightMode=false&primaryColor=%23f3ba2f&backgroundColor=transparent&roundedCorners=16&padding=12"
-        width="100%"
-        height="100%"
-        frameborder="0"
-        allow="clipboard-read; clipboard-write; web-share; accelerometer *; autoplay *; camera *; gyroscope *; payment *"
-        title="CocoroShiba Swap"
-      ></iframe>
+    <div class="trade-buttons">
+      <a class="btn-primary" href="https://pancakeswap.finance/swap?outputCurrency=0xe13528fcccc3306d3accfef436236fe780ab4444&chain=bsc" target="_blank">
+        🥞 Trade on PancakeSwap
+      </a>
+      <a class="btn-secondary" href="https://four.meme/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">
+        🚀 Trade on Four.meme
+      </a>
     </div>
 
     <div class="ca-box">
@@ -234,7 +256,7 @@
     <div class="quick-links">
       <a class="btn-link" href="https://web3.okx.com/token/56/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">OKX Wallet</a>
       <a class="btn-link" href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">BscScan</a>
-      <a class="btn-link" href="https://cocoroshiba.com" target="_blank">Website</a>
+      <a class="btn-link" href="https://www.dextools.io/app/en/bnb/pair-explorer/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">DEXTools</a>
     </div>
   </main>
 
