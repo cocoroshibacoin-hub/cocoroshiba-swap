@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CocoroShiba Swap | $COCOROSHIBA</title>
+  <title>CocoroShiba DEX | $COCOROSHIBA</title>
   <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/logo.jpg" />
   <style>
     * {
@@ -25,7 +25,7 @@
 
     header {
       width: 100%;
-      max-width: 900px;
+      max-width: 1100px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -70,9 +70,80 @@
       color: #f3ba2f;
     }
 
+    /* Main DEX Layout */
+    .dex-wrapper {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .dex-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: #141923;
+      border: 1px solid #2b3446;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid #2b3446;
+      background: #10141d;
+    }
+
+    .pair-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .pair-info img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #000;
+      border: 1px solid #f3ba2f;
+    }
+
+    .live-badge {
+      font-size: 0.72rem;
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .chart-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      min-height: 460px;
+      background: #0b0e14;
+    }
+
+    /* Swap Panel Card */
     .container {
       width: 100%;
-      max-width: 480px;
       background: #141923;
       border: 1px solid #2b3446;
       border-radius: 20px;
@@ -82,18 +153,16 @@
     }
 
     .logo-main {
-      width: 130px;
-      height: 130px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       border: 3px solid #f3ba2f;
-      margin-bottom: 15px;
+      margin: 0 auto 14px;
       object-fit: contain;
       background-color: #000000;
       padding: 3px;
       box-shadow: 0 4px 15px rgba(243, 186, 47, 0.3);
       display: block;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .badge {
@@ -102,28 +171,28 @@
       color: #f3ba2f;
       padding: 4px 12px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: bold;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
       color: #ffffff;
     }
 
     p.subtitle {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #94a3b8;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .trade-buttons {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .btn-primary {
@@ -133,7 +202,7 @@
       padding: 14px 20px;
       border-radius: 12px;
       font-weight: bold;
-      font-size: 1rem;
+      font-size: 0.98rem;
       transition: transform 0.2s, opacity 0.2s;
       display: block;
     }
@@ -168,7 +237,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #cbd5e1;
       margin-bottom: 15px;
     }
@@ -189,6 +258,7 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 0.75rem;
+      flex-shrink: 0;
     }
 
     .copy-btn:hover {
@@ -198,7 +268,7 @@
     .quick-links {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -206,9 +276,9 @@
       background: #1e2636;
       color: #ffffff;
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       border: 1px solid #2b3446;
       transition: all 0.2s;
     }
@@ -231,7 +301,7 @@
   <header>
     <a href="https://cocoroshiba.com" class="brand">
       <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/logo.jpg" alt="CocoroShiba Logo">
-      CocoroShiba Swap
+      CocoroShiba DEX
     </a>
     <div class="nav-links">
       <a href="https://cocoroshiba.com">Home</a>
@@ -240,32 +310,52 @@
     </div>
   </header>
 
-  <main class="container">
-    <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/logo.jpg" alt="CocoroShiba Logo" class="logo-main">
-    
-    <div class="badge">BNB CHAIN • 0% TAX</div>
-    <h1>Swap $COCOROSHIBA</h1>
-    <p class="subtitle">Trade directly on BNB Smart Chain. Fast, simple, and 100% organic.</p>
+  <main class="dex-wrapper">
+    <!-- Left Side: Live Chart -->
+    <section class="chart-card">
+      <div class="chart-header">
+        <div class="pair-info">
+          <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/logo.jpg" alt="COCOROSHIBA">
+          <span>$COCOROSHIBA / BNB</span>
+        </div>
+        <span class="live-badge">● LIVE CHART</span>
+      </div>
+      <iframe
+        class="chart-frame"
+        src="https://dexscreener.com/bsc/0xe13528fcccc3306d3accfef436236fe780ab4444?embed=1&theme=dark&trades=0&info=0"
+        title="CocoroShiba Live Chart"
+        allowfullscreen>
+      </iframe>
+    </section>
 
-    <div class="trade-buttons">
-      <a class="btn-primary" href="https://pancakeswap.finance/swap?outputCurrency=0xe13528fcccc3306d3accfef436236fe780ab4444&chain=bsc" target="_blank">
-        🥞 Trade on PancakeSwap
-      </a>
-      <a class="btn-secondary" href="https://four.meme/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">
-        🚀 Trade on Four.meme
-      </a>
-    </div>
+    <!-- Right Side: Swap & Trade Panel -->
+    <section class="container">
+      <img src="https://raw.githubusercontent.com/cocoroshibacoin-hub/cocoroshiba-swap/main/logo.jpg" alt="CocoroShiba Logo" class="logo-main">
 
-    <div class="ca-box">
-      <span class="ca-text" id="ca">0xe13528fcccc3306d3accfef436236fe780ab4444</span>
-      <button class="copy-btn" onclick="copyCA()">Copy CA</button>
-    </div>
+      <div class="badge">BNB CHAIN • 0% TAX</div>
+      <h1>Swap $COCOROSHIBA</h1>
+      <p class="subtitle">Trade directly on BNB Smart Chain. Fast, simple, and 100% organic.</p>
 
-    <div class="quick-links">
-      <a class="btn-link" href="https://web3.okx.com/token/56/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">OKX Wallet</a>
-      <a class="btn-link" href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">BscScan</a>
-      <a class="btn-link" href="https://www.dextools.io/app/en/bnb/pair-explorer/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">DEXTools</a>
-    </div>
+      <div class="trade-buttons">
+        <a class="btn-primary" href="https://pancakeswap.finance/swap?outputCurrency=0xe13528fcccc3306d3accfef436236fe780ab4444&chain=bsc" target="_blank">
+          🥞 Trade on PancakeSwap
+        </a>
+        <a class="btn-secondary" href="https://four.meme/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">
+          🚀 Trade on Four.meme
+        </a>
+      </div>
+
+      <div class="ca-box">
+        <span class="ca-text" id="ca">0xe13528fcccc3306d3accfef436236fe780ab4444</span>
+        <button class="copy-btn" onclick="copyCA()">Copy CA</button>
+      </div>
+
+      <div class="quick-links">
+        <a class="btn-link" href="https://web3.okx.com/token/56/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">OKX Wallet</a>
+        <a class="btn-link" href="https://bscscan.com/token/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">BscScan</a>
+        <a class="btn-link" href="https://www.dextools.io/app/en/bnb/pair-explorer/0xe13528fcccc3306d3accfef436236fe780ab4444" target="_blank">DEXTools</a>
+      </div>
+    </section>
   </main>
 
   <footer>
